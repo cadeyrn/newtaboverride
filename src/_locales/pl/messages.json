@@ -95,6 +95,9 @@
   "homepage_description": {
     "message": "Jeśli ta opcja jest włączona, Firefox będzie używał strony startowej jako nowej karty. Możesz zmienić stronę startową wpisując about:preferences#home w pasek adresu. Obsługiwane są tylko strony rozpoczynające się od https:// lub http://. Jeśli skonfigurowano wiele stron startowych, New Tab Override będzie używał tylko pierwszej."
   },
+  "homepage_new_window_description": {
+    "message": "New Tab Override can also be used as your Firefox homepage and displayed when opening a new window. To enable this, open about:preferences#home and choose \"New Tab Override\" in the \"Homepage and new windows\" setting."
+  },
   "learn_more": {
     "message": "Więcej informacji"
   },

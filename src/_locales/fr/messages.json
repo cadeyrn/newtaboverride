@@ -95,6 +95,9 @@
   "homepage_description": {
     "message": "Si cette option est activée, Firefox utilisera également la page d’accueil comme page nouvel onglet. Vous pouvez modifier la page d’accueil en saisissant about:preferences#home dans la barre d’adresse. Seules les pages d’accueil commençant par https:// ou http:// sont prises en charge. Si plusieurs pages d’accueil sont configurées, New Tab Override utilisera la première."
   },
+  "homepage_new_window_description": {
+    "message": "New Tab Override peut également être utilisé comme page d'accueil Firefox et affiché lors de l'ouverture d'une nouvelle fenêtre. Pour l'activer, ouvrez about:preferences#home et choisissez \"New Tab Override\" dans le paramètre \"Page d'accueil et nouvelles fenêtres\"."
+  },
   "learn_more": {
     "message": "En apprendre davantage"
   },

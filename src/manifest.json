@@ -14,7 +14,9 @@
   "background": {
     "scripts": ["js/core/utils.js", "js/core/background.js"]
   },
-  "chrome_settings_overrides": { },
+  "chrome_settings_overrides": {
+    "homepage": "html/newtab.html"
+  },
   "chrome_url_overrides" : {
     "newtab": "html/newtab.html"
   },

@@ -95,6 +95,9 @@
   "homepage_description": {
     "message": "Если эта опция включена, Firefox будет использовать домашнюю страницу в качестве новой страницы вкладки. Вы можете изменить домашнюю страницу, введя about:preferences#home в адресной строке. Поддерживаются только домашние страницы, начинающиеся с https:// или http://. Если настроено несколько домашних страниц, то New Tab Override будет использовать первую."
   },
+  "homepage_new_window_description": {
+    "message": "New Tab Override can also be used as your Firefox homepage and displayed when opening a new window. To enable this, open about:preferences#home and choose \"New Tab Override\" in the \"Homepage and new windows\" setting."
+  },
   "learn_more": {
     "message": "Подробнее"
   },

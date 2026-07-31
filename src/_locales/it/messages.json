@@ -95,6 +95,9 @@
   "homepage_description": {
     "message": "Se questa opzione è attivata, Firefox utilizzerà la pagina iniziale anche come pagina per le nuove schede. È possibile modificare la pagina iniziale digitando about:preferences#home nella barra degli indirizzi. Sono supportate solo le pagine il cui URL inizia con https:// o http://. Se sono configurate più pagine iniziali, New Tab Override utilizzerà la prima."
   },
+  "homepage_new_window_description": {
+    "message": "New Tab Override can also be used as your Firefox homepage and displayed when opening a new window. To enable this, open about:preferences#home and choose \"New Tab Override\" in the \"Homepage and new windows\" setting."
+  },
   "learn_more": {
     "message": "Scopri di più"
   },

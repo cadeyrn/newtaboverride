@@ -95,6 +95,9 @@
   "homepage_description": {
     "message": "Якщо опцію вибрано, Firefox використовуватиме домашню сторінку при відкритті нової вкладки. Домашню сторінку можна змінити, ввівши about:preferences#home в адресному рядку. Підтримуються лише домашні сторінки, що починаються з https:// або http://. New Tab Override буде використовувати першу домашню сторінку, якщо задано більше однієї."
   },
+  "homepage_new_window_description": {
+    "message": "New Tab Override can also be used as your Firefox homepage and displayed when opening a new window. To enable this, open about:preferences#home and choose \"New Tab Override\" in the \"Homepage and new windows\" setting."
+  },
   "learn_more": {
     "message": "Детальніше"
   },
