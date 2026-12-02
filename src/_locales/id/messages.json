@@ -95,6 +95,9 @@
   "homepage_description": {
     "message": "Jika opsi ini diaktifkan, Firefox akan menggunakan halaman utama sebagai halaman baru. Anda bisa mengubah halaman utama dengan menngetik about:preferences#home di bar alamat. Fitur ini hanya mendukung halaman utama dengan awalan https:// atau http://. Jika ada lebih dari satu halaman utama yang telah dikonfigurasi, New Tab Override akan menggunakan halaman pertama."
   },
+  "homepage_new_window_description": {
+    "message": "New Tab Override can also be used as your Firefox homepage and displayed when opening a new window. To enable this, open about:preferences#home and choose \"New Tab Override\" in the \"Homepage and new windows\" setting."
+  },
   "learn_more": {
     "message": "Pelajari lebih lanjut"
   },

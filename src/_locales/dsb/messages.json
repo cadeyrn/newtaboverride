@@ -95,6 +95,9 @@
   "homepage_description": {
     "message": "Gaž toś to nastajenje zmóžnjaš, Firefox startowy bok teke ako bok za nowy rejtark wužywa. Zapódaj about:preferences#home do adresowego póla, aby startowy bok změnił. Pódpěraju se jano startowe boki, kótarež se z https:// abo http:// zachopinaju. Gaž su někotare startowe boki skonfigurěrowane, buźo New Tab Override prědny wužywaś."
   },
+  "homepage_new_window_description": {
+    "message": "New Tab Override can also be used as your Firefox homepage and displayed when opening a new window. To enable this, open about:preferences#home and choose \"New Tab Override\" in the \"Homepage and new windows\" setting."
+  },
   "learn_more": {
     "message": "Dalšne informacije"
   },

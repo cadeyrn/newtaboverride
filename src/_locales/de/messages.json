@@ -95,6 +95,9 @@
   "homepage_description": {
     "message": "Bei Aktivierung dieser Option verwendet Firefox die Startseite auch als Seite für den neuen Tab. Du kannst die Startseite ändern, indem du about:preferences#home in die Adressleiste eingibst. Nur Startseiten, welche mit https:// oder http:// beginnen, werden unterstützt. Wenn mehrere Startseiten konfiguriert sind, wird New Tab Override die erste nutzen."
   },
+  "homepage_new_window_description": {
+    "message": "New Tab Override kann auch als Firefox-Startseite für neue Fenster verwendet werden. Um dies zu aktivieren, öffne about:preferences#home und wähle \"New Tab Override\" in der Einstellung \"Startseite und neue Fenster\"."
+  },
   "learn_more": {
     "message": "Weitere Informationen"
   },

@@ -84,6 +84,11 @@ class NewTab {
         const homepage = await browser.browserSettings.homepageOverride.get({});
         const firstHomepage = homepage.value.split('|')[0];
 
+        if (firstHomepage.startsWith(browser.runtime.getURL(''))) {
+          await NewTab.#openNewTabPage('', false, tab, true);
+          break;
+        }
+
         if (!Utils.uriRegex.test(firstHomepage)) {
           await NewTab.#openNewTabPage('https://' + firstHomepage, false, tab);
           break;

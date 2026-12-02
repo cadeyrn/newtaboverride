@@ -95,6 +95,9 @@
   "homepage_description": {
     "message": "Om det här alternativet är aktiverat, kommer Firefox att använda hemsida även som en ny fliksida. Du kan ändra hemsida genom att skriva about:preferences#home i adressraden. Endast URL:er som börjar med https:// eller http:// stöds. Om flera hemsidor är inlagda kommer New Tab Override att använda den första av dem."
   },
+  "homepage_new_window_description": {
+    "message": "New Tab Override can also be used as your Firefox homepage and displayed when opening a new window. To enable this, open about:preferences#home and choose \"New Tab Override\" in the \"Homepage and new windows\" setting."
+  },
   "learn_more": {
     "message": "Lär dig mera"
   },
