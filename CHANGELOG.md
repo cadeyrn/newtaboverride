@@ -30,6 +30,10 @@
 
 - Firefox 153 or later is now required, see [#407](https://github.com/cadeyrn/newtaboverride/pull/407)
 
+#### Dependencies
+
+- Updated eslint/json from version 2.0.1 to 2.1.2
+
 ---
 
 ### Version 19.0.0 (2026-07-19)

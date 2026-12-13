@@ -21,7 +21,7 @@
     "Firefox >= 153"
   ],
   "devDependencies": {
-    "@eslint/json": "2.0.1",
+    "@eslint/json": "2.1.2",
     "@html-eslint/eslint-plugin": "0.64.0",
     "@stylistic/eslint-plugin": "5.10.0",
     "eslint": "10.7.0",
