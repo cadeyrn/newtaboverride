@@ -21,6 +21,10 @@
 - Added Traditional Chinese (Taiwan) translation (Thanks, [@Shoukon](https://github.com/Shoukon)!), see
   [#403](https://github.com/cadeyrn/newtaboverride/pull/403)
 
+#### Other Changes
+
+- Firefox 153 or later is now required
+
 ---
 
 ### Version 19.0.0 (2026-07-19)
