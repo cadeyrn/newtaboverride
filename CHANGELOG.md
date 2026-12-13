@@ -2,6 +2,14 @@
 
 ## Release Notes
 
+### Version 20.0.0 (Work in Progress)
+
+#### Enhancements
+
+- The address bar now stays empty when a new tab displays a stored local HTML file (Thanks, [@lorenzschmid](https://github.com/lorenzschmid)!), see [#396](https://github.com/cadeyrn/newtaboverride/pull/396)
+
+---
+
 ### Version 19.0.0 (2026-07-19)
 
 #### Enhancements
