@@ -13,7 +13,8 @@
 - Improved accessibility on the settings page and in the Mozilla News feed. Settings have clearer validation
   feedback, better keyboard focus after deletion, a theme selector that remains available at high zoom, and a
   higher-contrast donation button. The feed has navigable article headings, more descriptive links, and accessible
-  status messages, and respects reduced-motion preferences, see [#408](https://github.com/cadeyrn/newtaboverride/issues/408)
+  status messages, and respects reduced-motion preferences, see
+  [#408](https://github.com/cadeyrn/newtaboverride/issues/408)
 
 #### Bugfixes
 
