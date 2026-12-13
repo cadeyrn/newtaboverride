@@ -164,6 +164,7 @@ export default [
       'jsdoc/no-restricted-syntax': 'off',
       'jsdoc/no-types': 'off',
       'jsdoc/no-undefined-types': 'off',
+      'jsdoc/no-unnecessary-type-assertion': 'off',
       'jsdoc/normalize-see-links': 'off',
       'jsdoc/prefer-import-tag': 'warn',
       'jsdoc/reject-any-type': 'off',
