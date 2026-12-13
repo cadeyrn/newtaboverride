@@ -99,6 +99,15 @@ class NewTab {
         break;
       case 'local_file':
         if (options.local_file) {
+          const focusQuery = '?focus-local-file';
+
+          // Firefox keeps the address bar focused on the override URL. Open the same renderer at a distinct URL
+          // when website focus is requested so the replacement tab receives focus without redirecting again.
+          if (options.focus_website && tab?.active && window.location.search !== focusQuery) {
+            await NewTab.#openNewTabPage(browser.runtime.getURL('html/newtab.html' + focusQuery), true, tab);
+            break;
+          }
+
           // The user has uploaded the file. Therefore, the user wants the content, regardless of possible problems.
           document.body.insertAdjacentHTML('beforeend', options.local_file);
 
@@ -106,11 +115,6 @@ class NewTab {
           const match = options.local_file.match(/<title[^>]*>([^<]+)<\/title>/i);
           if (match) {
             document.title = match[1];
-          }
-
-          if (options.focus_website) {
-            document.body.setAttribute('tabindex', '-1');
-            document.body.focus();
           }
         }
         else {
