@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "Nome"
   },
+  "context_rules_group_required": {
+    "message": "Digite um nome para o grupo de abas"
+  },
   "context_rules_list_containers": {
     "message": "Contêineres"
   },

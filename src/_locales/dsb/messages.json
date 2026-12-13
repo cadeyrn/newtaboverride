@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "Mě"
   },
+  "context_rules_group_required": {
+    "message": "Zapódaj mě za rejtarkowu kupku"
+  },
   "context_rules_list_containers": {
     "message": "Kontejnery"
   },

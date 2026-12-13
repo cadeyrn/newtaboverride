@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "Nombre"
   },
+  "context_rules_group_required": {
+    "message": "Introduce un nombre para el grupo de pestañas"
+  },
   "context_rules_list_containers": {
     "message": "Contenedores"
   },

@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "Name"
   },
+  "context_rules_group_required": {
+    "message": "Enter a name for the tab group"
+  },
   "context_rules_list_containers": {
     "message": "Containers"
   },

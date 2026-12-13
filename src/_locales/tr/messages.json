@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "Ad"
   },
+  "context_rules_group_required": {
+    "message": "Sekme grubu için bir ad girin"
+  },
   "context_rules_list_containers": {
     "message": "Kapsayıcılar"
   },

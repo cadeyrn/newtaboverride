@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "Mjeno"
   },
+  "context_rules_group_required": {
+    "message": "Zapodaj mjeno za rajtarkowu skupinu"
+  },
   "context_rules_list_containers": {
     "message": "Kontejnery"
   },

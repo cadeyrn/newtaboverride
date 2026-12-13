@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "Nazwa"
   },
+  "context_rules_group_required": {
+    "message": "Wpisz nazwę grupy kart"
+  },
   "context_rules_list_containers": {
     "message": "Kontenery"
   },

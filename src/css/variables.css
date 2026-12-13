@@ -26,7 +26,7 @@
   --color-focus-border: light-dark(rgba(5, 116, 228, .55), rgba(111, 168, 237, .72));
   --color-focus-ring: light-dark(rgba(5, 116, 228, .42), rgba(111, 168, 237, .36));
   --color-footer-link-hover: light-dark(var(--color-dark-border), rgb(207, 214, 224));
-  --color-green: rgb(16, 138, 3);
+  --color-green: rgb(15, 111, 12);
   --color-green-dark: rgb(14, 117, 3);
   --color-heading-accent-end: light-dark(rgb(99, 169, 238), rgb(133, 185, 241));
   --color-heading-accent-shadow: rgba(5, 116, 228, .18);
@@ -45,7 +45,7 @@
   --color-page-background: light-dark(rgb(255, 255, 255), rgb(28, 31, 36));
   --color-page-text: light-dark(rgb(33, 37, 42), rgb(235, 239, 245));
   --color-promo-border: light-dark(rgba(16, 138, 3, .18), rgba(65, 170, 58, .28));
-  --color-promo-button-start: rgb(38, 162, 24);
+  --color-promo-button-start: rgb(30, 133, 19);
   --color-promo-gradient-end: light-dark(rgba(250, 253, 255, .96), rgba(35, 39, 46, .96));
   --color-promo-gradient-start: light-dark(rgba(244, 252, 242, .96), rgba(32, 54, 34, .96));
   --color-red: rgb(215, 0, 34);

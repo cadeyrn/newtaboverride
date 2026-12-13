@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "名称"
   },
+  "context_rules_group_required": {
+    "message": "请输入标签页组名称"
+  },
   "context_rules_list_containers": {
     "message": "容器"
   },

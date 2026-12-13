@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "Namn"
   },
+  "context_rules_group_required": {
+    "message": "Ange ett namn för flikgruppen"
+  },
   "context_rules_list_containers": {
     "message": "Behållare"
   },

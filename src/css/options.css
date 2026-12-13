@@ -423,6 +423,10 @@ input[type='checkbox'] {
   margin-top: 8px;
 }
 
+#compact-theme-option {
+  display: none;
+}
+
 #context-rule-editor {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -437,6 +441,16 @@ input[type='checkbox'] {
 
   label {
     margin-bottom: 0;
+  }
+
+  &:has(#context-rule-group-error:not(.hidden)) {
+    grid-template-areas:
+      'scope-label target-label'
+      'scope target'
+      '. target-error'
+      'url-label url-label'
+      'url url'
+      'save save';
   }
 
   &.default-rule {
@@ -459,6 +473,12 @@ input[type='checkbox'] {
 
 #context-rule-container-label, #context-rule-group-label {
   grid-area: target-label;
+}
+
+#context-rule-group-error {
+  grid-area: target-error;
+  color: var(--color-error-badge-text);
+  font-size: .8rem;
 }
 
 #context-rule-container-field, #context-rule-group {
@@ -867,6 +887,12 @@ dialog {
   }
 }
 
+@media screen and (max-width: 599px) {
+  #compact-theme-option {
+    display: block;
+  }
+}
+
 @media screen and (max-width: 499px) {
   form {
     gap: 10px;
@@ -882,6 +908,18 @@ dialog {
       'url-label'
       'url'
       'save';
+
+    &:has(#context-rule-group-error:not(.hidden)) {
+      grid-template-areas:
+        'scope-label'
+        'scope'
+        'target-label'
+        'target'
+        'target-error'
+        'url-label'
+        'url'
+        'save';
+    }
 
     &.default-rule {
       grid-template-areas:

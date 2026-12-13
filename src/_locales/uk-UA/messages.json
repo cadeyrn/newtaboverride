@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "Назва"
   },
+  "context_rules_group_required": {
+    "message": "Введіть назву групи вкладок"
+  },
   "context_rules_list_containers": {
     "message": "Контейнери"
   },

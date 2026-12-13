@@ -104,16 +104,18 @@
                   <select id="context-rule-container"></select>
                 </div>
                 <label data-i18n="context_rules_group_label" for="context-rule-group" id="context-rule-group-label" class="hidden"></label>
-                <input type="text" id="context-rule-group" class="hidden" data-i18n-placeholder="context_rules_group_placeholder">
+                <input type="text" id="context-rule-group" class="hidden" aria-required="true" data-i18n-placeholder="context_rules_group_placeholder">
+                <span id="context-rule-group-error" class="hidden" data-i18n="context_rules_group_required"></span>
                 <label data-i18n="context_rules_url_label" for="context-rule-url" class="context-rule-url-label"></label>
                 <div id="context-rule-url-wrapper" class="url-wrapper context-rule-url-field">
                   <input type="text" id="context-rule-url" data-i18n-placeholder="settings_url_field_placeholder">
-                  <span data-i18n="url_validation_default" class="error-message hidden default"></span>
-                  <span data-i18n="url_validation_file" class="error-message hidden file"></span>
+                  <span id="context-rule-url-error-default" data-i18n="url_validation_default" class="error-message hidden"></span>
+                  <span id="context-rule-url-error-file" data-i18n="url_validation_file" class="error-message hidden"></span>
                 </div>
                 <button type="button" id="context-rule-save" class="button" data-i18n="context_rules_save"></button>
               </div>
-              <h4 class="context-rules-list-title">
+              <div id="context-rule-status" class="visually-hidden" role="status"></div>
+              <h4 id="context-rules-list-title" class="context-rules-list-title" tabindex="-1">
                 <span data-i18n="context_rules_list_title"></span>
                 <span data-i18n="settings_managed_badge" id="context-rules-list-managed-badge" class="managed-badge hidden"></span>
               </h4>
@@ -144,6 +146,17 @@
                 <a data-i18n="learn_more" href="https://bugzilla.mozilla.org/show_bug.cgi?id=1426058" target="_blank" rel="noopener"></a>
               </div>
             </div>
+            <div id="compact-theme-option">
+              <h3 data-i18n="settings_theme_title"></h3>
+              <label for="compact-theme-select" class="hidden-label" data-i18n="settings_theme_title"></label>
+              <div class="select-wrapper option-content">
+                <select id="compact-theme-select">
+                  <option value="light" data-i18n="settings_theme_light"></option>
+                  <option value="dark" data-i18n="settings_theme_dark"></option>
+                  <option value="auto" data-i18n="settings_theme_auto"></option>
+                </select>
+              </div>
+            </div>
           </form>
         </section>
         <aside class="sidebar-stack">
@@ -171,7 +184,7 @@
         </a>
       </footer>
     </div>
-    <dialog id="delete-context-rule-dialog" aria-labelledby="delete-context-rule-dialog-header">
+    <dialog id="delete-context-rule-dialog" aria-labelledby="delete-context-rule-dialog-header" aria-describedby="delete-context-rule-dialog-text">
       <header>
         <div id="delete-context-rule-dialog-header" data-i18n="context_rules_delete_dialog_title"></div>
       </header>
@@ -183,12 +196,12 @@
         <button type="button" id="delete-context-rule-confirm" class="button destructive-action" data-i18n="context_rules_delete"></button>
       </aside>
     </dialog>
-    <dialog id="delete-local-file-dialog" aria-labelledby="delete-local-file-dialog-header">
+    <dialog id="delete-local-file-dialog" aria-labelledby="delete-local-file-dialog-header" aria-describedby="delete-local-file-dialog-text">
       <header>
         <div id="delete-local-file-dialog-header" data-i18n="local_file_delete_text"></div>
       </header>
       <div class="content text-only">
-        <p data-i18n="local_file_delete_confirmation"></p>
+        <p id="delete-local-file-dialog-text" data-i18n="local_file_delete_confirmation"></p>
       </div>
       <aside>
         <button type="button" id="delete-local-file-cancel" class="button secondary-action" data-i18n="common_dialog_btn_cancel" autofocus></button>

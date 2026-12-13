@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "名稱"
   },
+  "context_rules_group_required": {
+    "message": "請輸入分頁群組名稱"
+  },
   "context_rules_list_containers": {
     "message": "容器"
   },

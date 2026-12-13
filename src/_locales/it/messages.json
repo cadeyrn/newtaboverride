@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "Nome"
   },
+  "context_rules_group_required": {
+    "message": "Inserisci un nome per il gruppo di schede"
+  },
   "context_rules_list_containers": {
     "message": "Contenitori"
   },

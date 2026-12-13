@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "Nom"
   },
+  "context_rules_group_required": {
+    "message": "Saisissez un nom pour le groupe d’onglets"
+  },
   "context_rules_list_containers": {
     "message": "Conteneurs"
   },

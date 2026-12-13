@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "Naam"
   },
+  "context_rules_group_required": {
+    "message": "Voer een naam in voor de tabbladgroep"
+  },
   "context_rules_list_containers": {
     "message": "Containers"
   },

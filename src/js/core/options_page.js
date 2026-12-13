@@ -17,21 +17,25 @@ class OptionsPage {
     $backgroundColorValue: document.getElementById('background-color-value'),
     $backgroundColorWrapper: document.getElementById('background-color-wrapper'),
     $clearOption: document.getElementById('clear-option'),
+    $compactThemeSelect: document.getElementById('compact-theme-select'),
     $contextRuleContainer: document.getElementById('context-rule-container'),
     $contextRuleContainerField: document.getElementById('context-rule-container-field'),
     $contextRuleContainerLabel: document.getElementById('context-rule-container-label'),
     $contextRuleEditor: document.getElementById('context-rule-editor'),
     $contextRuleGroup: document.getElementById('context-rule-group'),
+    $contextRuleGroupError: document.getElementById('context-rule-group-error'),
     $contextRuleGroupLabel: document.getElementById('context-rule-group-label'),
     $contextRules: document.getElementById('context-rules'),
     $contextRulesListManagedBadge: document.getElementById('context-rules-list-managed-badge'),
+    $contextRulesListTitle: document.getElementById('context-rules-list-title'),
     $contextRulesManagedBadge: document.getElementById('context-rules-managed-badge'),
     $contextRulesOption: document.getElementById('context-rules-option'),
     $contextRuleSave: document.getElementById('context-rule-save'),
     $contextRuleScope: document.getElementById('context-rule-scope'),
+    $contextRuleStatus: document.getElementById('context-rule-status'),
     $contextRuleUrl: document.getElementById('context-rule-url'),
-    $contextRuleUrlValidationDefault: document.querySelector('#context-rule-url-wrapper .error-message.default'),
-    $contextRuleUrlValidationFile: document.querySelector('#context-rule-url-wrapper .error-message.file'),
+    $contextRuleUrlValidationDefault: document.getElementById('context-rule-url-error-default'),
+    $contextRuleUrlValidationFile: document.getElementById('context-rule-url-error-file'),
     $deleteContextRuleCancelButton: document.getElementById('delete-context-rule-cancel'),
     $deleteContextRuleConfirmButton: document.getElementById('delete-context-rule-confirm'),
     $deleteContextRuleDialog: document.getElementById('delete-context-rule-dialog'),
@@ -151,16 +155,19 @@ class OptionsPage {
     OptionsPage.#$elements.$contextRules.addEventListener('click', e => {
       OptionsPage.#handleContextRuleDeleteClick(e);
     });
-    OptionsPage.#$elements.$contextRuleUrl.addEventListener('input', e => {
-      OptionsPage.#validateUrl(
-        e.target.value,
-        e.target,
-        OptionsPage.#$elements.$contextRuleUrlValidationDefault,
-        OptionsPage.#$elements.$contextRuleUrlValidationFile
-      );
+    OptionsPage.#$elements.$contextRuleGroup.addEventListener('input', () => {
+      if (OptionsPage.#$elements.$contextRuleGroup.value.trim()) {
+        OptionsPage.#$elements.$contextRuleGroup.removeAttribute('aria-invalid');
+        OptionsPage.#$elements.$contextRuleGroup.removeAttribute('aria-describedby');
+        OptionsPage.#toggleVisibility(OptionsPage.#$elements.$contextRuleGroupError, false);
+      }
+    });
+    OptionsPage.#$elements.$contextRuleUrl.addEventListener('input', () => {
+      OptionsPage.#$elements.$contextRuleStatus.textContent = '';
+      OptionsPage.#validateUrl(OptionsPage.#$elements.$contextRuleScope.value === 'default');
     });
     OptionsPage.#$elements.$contextRuleUrl.addEventListener('keydown', e => {
-      if (e.key !== 'Enter') {
+      if (e.key !== 'Enter' || e.isComposing) {
         return;
       }
 
@@ -176,9 +183,12 @@ class OptionsPage {
 
     for (const $themeOption of OptionsPage.#$elements.$themeOptions) {
       $themeOption.addEventListener('click', e => {
-        void OptionsPage.#handleThemeOptionClick(e);
+        void OptionsPage.#handleThemeChange(e.currentTarget.dataset.themeOption);
       });
     }
+    OptionsPage.#$elements.$compactThemeSelect.addEventListener('change', e => {
+      void OptionsPage.#handleThemeChange(e.currentTarget.value);
+    });
 
     window.addEventListener('resize', () => {
       OptionsPage.#updateThemeSwitcher(document.documentElement.dataset.theme ?? 'auto');
@@ -385,14 +395,12 @@ class OptionsPage {
   /**
    * Persist and apply the selected settings interface theme.
    *
-   * @param {Event} e - event
+   * @param {string} theme - selected theme
    *
    * @returns {Promise<void>}
    */
-  static async #handleThemeOptionClick (e) {
-    const theme = await Theme.save(e.currentTarget.dataset.themeOption);
-
-    OptionsPage.#updateThemeSwitcher(theme);
+  static async #handleThemeChange (theme) {
+    OptionsPage.#updateThemeSwitcher(await Theme.save(theme));
   }
 
   /**
@@ -404,6 +412,8 @@ class OptionsPage {
    */
   static #updateThemeSwitcher (theme) {
     let $activeThemeOption = null;
+
+    OptionsPage.#$elements.$compactThemeSelect.value = theme;
 
     for (const $themeOption of OptionsPage.#$elements.$themeOptions) {
       const isActive = $themeOption.dataset.themeOption === theme;
@@ -478,45 +488,44 @@ class OptionsPage {
   /**
    * Validate a URL and update the inline validation state of its input field.
    *
-   * @param {string} input - URL entered by the user
-   * @param {HTMLInputElement} $input - input element to update
-   * @param {HTMLElement} $defaultError - validation badge for unsupported or empty URLs
-   * @param {HTMLElement} $fileError - validation badge for local file URLs
    * @param {boolean} allowEmpty - whether an empty value is valid
    *
    * @returns {string|null} - sanitized URL, or null if the value is invalid
    */
-  static #validateUrl (input, $input, $defaultError, $fileError, allowEmpty = false) {
-    let url = input.trim();
-    let isValid = true;
-    let isFileUrl = false;
+  static #validateUrl (allowEmpty) {
+    const {
+      $contextRuleUrl: $input,
+      $contextRuleUrlValidationDefault: $defaultError,
+      $contextRuleUrlValidationFile: $fileError
+    } = OptionsPage.#$elements;
+    let url = $input.value.trim();
+    let $error = null;
 
-    if (url === '' && allowEmpty) {
-      OptionsPage.#toggleVisibility($defaultError, false);
-      OptionsPage.#toggleVisibility($fileError, false);
-      $input.classList.remove('error');
-
-      return url;
-    }
-
-    if (!Utils.uriRegex.test(url)) {
+    if (!(url === '' && allowEmpty) && !Utils.uriRegex.test(url)) {
       if (url.startsWith('file://')) {
-        isValid = false;
-        isFileUrl = true;
+        $error = $fileError;
       }
       else if (Utils.protocolRegex.test(url) || url === '') {
-        isValid = false;
+        $error = $defaultError;
       }
       else {
         url = 'https://' + url;
       }
     }
 
-    OptionsPage.#toggleVisibility($defaultError, !isValid && !isFileUrl);
-    OptionsPage.#toggleVisibility($fileError, isFileUrl);
-    $input.classList.toggle('error', !isValid);
+    OptionsPage.#toggleVisibility($defaultError, $error === $defaultError);
+    OptionsPage.#toggleVisibility($fileError, $error === $fileError);
 
-    return isValid ? url : null;
+    if ($error) {
+      $input.setAttribute('aria-invalid', 'true');
+      $input.setAttribute('aria-describedby', $error.id);
+    }
+    else {
+      $input.removeAttribute('aria-invalid');
+      $input.removeAttribute('aria-describedby');
+    }
+
+    return $error ? null : url;
   }
 
   /**
@@ -615,20 +624,11 @@ class OptionsPage {
     OptionsPage.#$elements.$contextRuleGroup.disabled = OptionsPage.#contextRulesReadOnly;
     OptionsPage.#$elements.$contextRuleUrl.disabled = isReadOnly;
 
-    if (isDefaultRule) {
-      OptionsPage.#validateUrl(
-        OptionsPage.#$elements.$contextRuleUrl.value,
-        OptionsPage.#$elements.$contextRuleUrl,
-        OptionsPage.#$elements.$contextRuleUrlValidationDefault,
-        OptionsPage.#$elements.$contextRuleUrlValidationFile,
-        true
-      );
-    }
-    else {
-      OptionsPage.#$elements.$contextRuleUrl.classList.remove('error');
-      OptionsPage.#$elements.$contextRuleUrlValidationDefault.classList.add('hidden');
-      OptionsPage.#$elements.$contextRuleUrlValidationFile.classList.add('hidden');
-    }
+    OptionsPage.#validateUrl(true);
+    OptionsPage.#$elements.$contextRuleGroup.removeAttribute('aria-invalid');
+    OptionsPage.#$elements.$contextRuleGroup.removeAttribute('aria-describedby');
+    OptionsPage.#toggleVisibility(OptionsPage.#$elements.$contextRuleGroupError, false);
+    OptionsPage.#$elements.$contextRuleStatus.textContent = '';
     OptionsPage.#$elements.$contextRuleSave.disabled = isReadOnly || (isContainerRule &&
       OptionsPage.#$elements.$contextRuleContainer.value === '');
   }
@@ -639,17 +639,22 @@ class OptionsPage {
    * @returns {void}
    */
   static #handleContextRuleSaveClick () {
-    const scope = OptionsPage.#$elements.$contextRuleScope.value;
-    const url = OptionsPage.#validateUrl(
-      OptionsPage.#$elements.$contextRuleUrl.value,
-      OptionsPage.#$elements.$contextRuleUrl,
-      OptionsPage.#$elements.$contextRuleUrlValidationDefault,
-      OptionsPage.#$elements.$contextRuleUrlValidationFile,
-      scope === 'default'
-    );
+    const {
+      $contextRuleGroup, $contextRuleGroupError, $contextRuleScope, $contextRuleStatus, $contextRuleUrl
+    } = OptionsPage.#$elements;
+    const scope = $contextRuleScope.value;
+    const url = OptionsPage.#validateUrl(scope === 'default');
 
     if (url === null) {
-      OptionsPage.#$elements.$contextRuleUrl.focus();
+      if (document.activeElement === $contextRuleUrl) {
+        // Enter in the URL field does not move focus, so announce the error separately.
+        const $error = document.getElementById($contextRuleUrl.getAttribute('aria-describedby'));
+
+        $contextRuleStatus.replaceChildren($error.textContent);
+      }
+      else {
+        $contextRuleUrl.focus();
+      }
 
       return;
     }
@@ -663,7 +668,7 @@ class OptionsPage {
       return;
     }
 
-    let $target = OptionsPage.#$elements.$contextRuleGroup;
+    let $target = $contextRuleGroup;
 
     if (scope === 'containers') {
       $target = OptionsPage.#$elements.$contextRuleContainer;
@@ -672,6 +677,11 @@ class OptionsPage {
     const identifier = $target.value.trim();
 
     if (!identifier) {
+      if (scope === 'groups') {
+        OptionsPage.#toggleVisibility($contextRuleGroupError, true);
+        $contextRuleGroup.setAttribute('aria-invalid', 'true');
+        $contextRuleGroup.setAttribute('aria-describedby', $contextRuleGroupError.id);
+      }
       $target.focus();
 
       return;
@@ -733,34 +743,42 @@ class OptionsPage {
    */
   static async #handleContextRuleDeleteConfirmClick () {
     const { ruleScope, ruleIdentifier } = OptionsPage.#$elements.$deleteContextRuleDialog.dataset;
+    const { $contextRules, $contextRulesListTitle, $contextRuleUrl, $deleteContextRuleDialog } = OptionsPage.#$elements;
+    const buttonSelector = '.context-rule-delete:not(:disabled)';
+    const deletedIndex = Array.from($contextRules.querySelectorAll(buttonSelector)).findIndex(
+      $button => $button.dataset.ruleScope === ruleScope && $button.dataset.ruleIdentifier === ruleIdentifier
+    );
 
     if (ruleScope === 'default') {
       OptionsPage.#defaultUrl = '';
       await browser.storage.local.set({ url: '' });
       OptionsPage.#updateContextRuleEditor();
-      OptionsPage.#renderContextRules();
-      await OptionsPage.#closeDialog(OptionsPage.#$elements.$deleteContextRuleDialog);
-
-      return;
     }
+    else {
+      const rulesForScope = { ...OptionsPage.#contextRules[ruleScope] };
 
-    const rulesForScope = { ...OptionsPage.#contextRules[ruleScope] };
+      delete rulesForScope[ruleIdentifier];
+      OptionsPage.#contextRules = {
+        ...OptionsPage.#contextRules,
+        [ruleScope]: rulesForScope
+      };
 
-    delete rulesForScope[ruleIdentifier];
-    OptionsPage.#contextRules = {
-      ...OptionsPage.#contextRules,
-      [ruleScope]: rulesForScope
-    };
+      await browser.storage.local.set({ context_rules: OptionsPage.#contextRules });
 
-    await browser.storage.local.set({ context_rules: OptionsPage.#contextRules });
-
-    if (ruleScope === 'containers' && OptionsPage.#$elements.$contextRuleScope.value === ruleScope &&
-      OptionsPage.#$elements.$contextRuleContainer.value === ruleIdentifier) {
-      OptionsPage.#updateContextRuleEditor();
+      if (ruleScope === 'containers' && OptionsPage.#$elements.$contextRuleScope.value === ruleScope &&
+        OptionsPage.#$elements.$contextRuleContainer.value === ruleIdentifier) {
+        OptionsPage.#updateContextRuleEditor();
+      }
     }
 
     OptionsPage.#renderContextRules();
-    await OptionsPage.#closeDialog(OptionsPage.#$elements.$deleteContextRuleDialog);
+    await OptionsPage.#closeDialog($deleteContextRuleDialog);
+
+    // The original button was removed when the rule list was rebuilt.
+    const $nextButton = $contextRules.querySelectorAll(buttonSelector).item(deletedIndex);
+    const $focusTarget = $nextButton ?? ($contextRuleUrl.disabled ? $contextRulesListTitle : $contextRuleUrl);
+
+    $focusTarget.focus();
   }
 
   /**
@@ -972,6 +990,7 @@ class OptionsPage {
     OptionsPage.#$elements.$localFile.value = '';
     OptionsPage.#toggleVisibility(OptionsPage.#$elements.$localFileDeleteButton, false);
     await OptionsPage.#closeDialog(OptionsPage.#$elements.$deleteLocalFileDialog);
+    OptionsPage.#$elements.$localFile.focus();
   }
 }
 

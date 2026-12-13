@@ -35,6 +35,9 @@
   "context_rules_group_placeholder": {
     "message": "Nama"
   },
+  "context_rules_group_required": {
+    "message": "Masukkan nama untuk grup tab"
+  },
   "context_rules_list_containers": {
     "message": "Kontainer"
   },
