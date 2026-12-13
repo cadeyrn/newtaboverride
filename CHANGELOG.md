@@ -32,6 +32,7 @@
 
 #### Dependencies
 
+- Updated eslint from version 10.7.0 to 10.17.0
 - Updated eslint/json from version 2.0.1 to 2.1.2
 - Updated html-eslint/eslint-plugin from version 0.64.0 to 0.70.0
 - Updated stylistic/eslint-plugin from version 5.10.0 to 6.1.0 and updated configuration
