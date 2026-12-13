@@ -8,6 +8,11 @@
 
 - The address bar now stays empty when a new tab displays a stored local HTML file (Thanks, [@lorenzschmid](https://github.com/lorenzschmid)!), see [#396](https://github.com/cadeyrn/newtaboverride/pull/396)
 
+#### Bugfixes
+
+- Fixed the website focus option being ignored when the current Firefox homepage was configured without a protocol,
+  see [#400](https://github.com/cadeyrn/newtaboverride/issues/400)
+
 #### Translations
 
 - Added Traditional Chinese (Taiwan) translation (Thanks, [@Shoukon](https://github.com/Shoukon)!), see

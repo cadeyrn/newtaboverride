@@ -82,14 +82,10 @@ class NewTab {
         break;
       case 'homepage':
         const homepage = await browser.browserSettings.homepageOverride.get({});
-        const firstHomepage = homepage.value.split('|')[0];
+        const [firstHomepage] = homepage.value.split('|');
+        const homepageUrl = Utils.uriRegex.test(firstHomepage) ? firstHomepage : 'https://' + firstHomepage;
 
-        if (!Utils.uriRegex.test(firstHomepage)) {
-          await NewTab.#openNewTabPage('https://' + firstHomepage, false, tab);
-          break;
-        }
-
-        await NewTab.#openNewTabPage(firstHomepage, options.focus_website, tab);
+        await NewTab.#openNewTabPage(homepageUrl, options.focus_website, tab);
         break;
       case 'background_color':
         document.body.style.background = options.background_color;
