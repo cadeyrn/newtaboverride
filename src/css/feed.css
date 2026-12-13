@@ -20,15 +20,22 @@
     background-image: linear-gradient(180deg, var(--color-card-gradient-start) 0%, var(--color-card-gradient-end) 100%);
     box-shadow: var(--shadow-soft);
 
-    > a:not(.button) {
-      display: inline-block;
-      margin-bottom: 10px;
+    > h3 {
+      display: block;
+      margin: 0 0 10px;
       font-size: 1.02rem;
       line-height: 1.4;
-      color: var(--color-dark-border);
 
-      &:hover {
-        color: var(--color-link-hover);
+      &::before {
+        content: none;
+      }
+
+      a {
+        color: inherit;
+
+        &:hover {
+          color: var(--color-link-hover);
+        }
       }
     }
   }
@@ -53,6 +60,15 @@
 .readmore-button {
   margin-top: 12px;
   padding: 8px 13px;
+}
+
+#feed-status {
+  margin: 0;
+}
+
+#feed-status-card.visually-hidden {
+  padding: 0;
+  border: 0;
 }
 
 #permission-needed {
@@ -119,5 +135,11 @@
 
   100% {
     transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #throbber {
+    display: none;
   }
 }

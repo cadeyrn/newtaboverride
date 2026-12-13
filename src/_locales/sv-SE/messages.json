@@ -74,6 +74,18 @@
   "extension_name": {
     "message": "New Tab Override"
   },
+  "feed_empty": {
+    "message": "Inga nyheter tillgängliga"
+  },
+  "feed_error": {
+    "message": "Det gick inte att läsa in nyheterna"
+  },
+  "feed_loaded": {
+    "message": "Nyheterna har lästs in"
+  },
+  "feed_loading": {
+    "message": "Läser in nyheter…"
+  },
   "feed_published_at": {
     "message": "Publicerad:"
   },

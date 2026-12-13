@@ -74,6 +74,18 @@
   "extension_name": {
     "message": "New Tab Override"
   },
+  "feed_empty": {
+    "message": "Geen nieuws beschikbaar"
+  },
+  "feed_error": {
+    "message": "Het nieuws kon niet worden geladen"
+  },
+  "feed_loaded": {
+    "message": "Nieuws geladen"
+  },
+  "feed_loading": {
+    "message": "Nieuws laden…"
+  },
   "feed_published_at": {
     "message": "Gepubliceerd:"
   },

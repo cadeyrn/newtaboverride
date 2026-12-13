@@ -45,20 +45,27 @@ class FeedReader {
    * @param {string} url - the URL to load
    *
    * @returns {Promise<object[]>} - a promise resolving to an array with the content of all feed items
+   * @rejects {Error} - if the feed cannot be fetched or parsed
    */
   static async #fetch (url) {
     const feedItems = [];
 
     const parser = new DOMParser();
     const response = await fetch(url, { cache: 'no-store' });
-    const text = await response.text();
-    const $document = parser.parseFromString(text, 'text/xml');
 
-    if ($document === null) {
-      return feedItems;
+    if (!response.ok) {
+      throw new Error('Unable to fetch the news feed: HTTP ' + response.status);
     }
 
-    const $items = $document.querySelectorAll('item');
+    const text = await response.text();
+    const $document = parser.parseFromString(text, 'text/xml');
+    const $channel = $document.querySelector('rss > channel');
+
+    if (!$channel || $document.querySelector('parsererror')) {
+      throw new Error('Invalid RSS feed');
+    }
+
+    const $items = $channel.querySelectorAll('item');
     const itemsLength = $items.length;
 
     for (let i = 0; i < itemsLength; i++) {

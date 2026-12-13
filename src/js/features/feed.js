@@ -4,11 +4,18 @@
 
 class Feed {
   /**
-   * Wrapper element containing the loading throbber
+   * Element containing the loading animation
    *
    * @type {HTMLElement}
    */
-  static #$throbber = document.getElementById('throbber').parentElement;
+  static #$throbber = document.getElementById('throbber');
+
+  /**
+   * Live region for the loading, empty and error states
+   *
+   * @type {HTMLElement}
+   */
+  static #$status = document.getElementById('feed-status');
 
   /**
    * Optional permission required to load the external feed
@@ -38,15 +45,34 @@ class Feed {
    * @returns {Promise<void>}
    */
   static async init () {
-    const isAllowed = await browser.permissions.contains(Feed.#permission);
+    const $status = Feed.#$status;
 
-    if (isAllowed) {
-      const result = await FeedReader.getFeedItems(Feed.#url);
-      Feed.#readFeedItems(result);
+    $status.textContent = browser.i18n.getMessage('feed_loading');
+
+    try {
+      if (!await browser.permissions.contains(Feed.#permission)) {
+        $status.parentElement.classList.add('hidden');
+        Feed.#$permissionNeeded.classList.remove('hidden');
+
+        return;
+      }
+
+      const items = await FeedReader.getFeedItems(Feed.#url);
+
+      if (items.length) {
+        Feed.#readFeedItems(items);
+        $status.parentElement.classList.add('visually-hidden');
+        $status.textContent = browser.i18n.getMessage('feed_loaded');
+      }
+      else {
+        $status.textContent = browser.i18n.getMessage('feed_empty');
+      }
     }
-    else {
+    catch {
+      $status.textContent = browser.i18n.getMessage('feed_error');
+    }
+    finally {
       Feed.#$throbber.remove();
-      Feed.#$permissionNeeded.classList.remove('hidden');
     }
   }
 
@@ -60,8 +86,6 @@ class Feed {
   static #readFeedItems (items) {
     const $feedItems = document.getElementById('feed-items');
     const itemsLength = items.length;
-
-    Feed.#$throbber.remove();
 
     for (let i = 0; i < itemsLength; i++) {
       const date = new Date(items[i].pubDate);
@@ -84,7 +108,12 @@ class Feed {
       $publishedAt.appendChild(text1);
 
       let { link } = items[i];
-      const hasValidWebLink = link.startsWith('https://');
+      const hasValidWebLink = link.startsWith('https://') && URL.canParse(link);
+      const $title = document.createElement('h3');
+
+      $title.lang = 'de';
+      $title.textContent = items[i].title;
+      $listItem.appendChild($title);
 
       if (hasValidWebLink) {
         const url = new URL(link);
@@ -96,15 +125,12 @@ class Feed {
         $titleLink.setAttribute('href', link);
         $titleLink.setAttribute('target', '_blank');
         $titleLink.setAttribute('rel', 'noopener');
-        $listItem.appendChild($titleLink);
-
-        const $title = document.createElement('strong');
-        $titleLink.appendChild($title);
-        const text2 = document.createTextNode(items[i].title);
-        $title.appendChild(text2);
+        $titleLink.textContent = items[i].title;
+        $title.replaceChildren($titleLink);
       }
 
       const $description = document.createElement('p');
+      $description.lang = 'de';
       $listItem.appendChild($description);
       const text3 = document.createTextNode(description);
       $description.appendChild(text3);
@@ -112,13 +138,18 @@ class Feed {
       if (hasValidWebLink) {
         const $readMoreLink = document.createElement('a');
         $readMoreLink.setAttribute('href', link);
-        $readMoreLink.setAttribute('class', 'button readmore-button');
+        $readMoreLink.className = 'button readmore-button';
         $readMoreLink.setAttribute('target', '_blank');
         $readMoreLink.setAttribute('rel', 'noopener');
         $listItem.appendChild($readMoreLink);
 
-        const text4 = document.createTextNode(browser.i18n.getMessage('feed_read_more'));
-        $readMoreLink.appendChild(text4);
+        $readMoreLink.append(browser.i18n.getMessage('feed_read_more'));
+        const $articleContext = document.createElement('span');
+
+        $articleContext.className = 'visually-hidden';
+        $articleContext.lang = 'de';
+        $articleContext.textContent = ': ' + items[i].title;
+        $readMoreLink.appendChild($articleContext);
       }
 
       $feedItems.appendChild($fragment);

@@ -74,6 +74,18 @@
   "extension_name": {
     "message": "New Tab Override"
   },
+  "feed_empty": {
+    "message": "Brak aktualności"
+  },
+  "feed_error": {
+    "message": "Nie udało się wczytać aktualności"
+  },
+  "feed_loaded": {
+    "message": "Wczytano aktualności"
+  },
+  "feed_loading": {
+    "message": "Wczytywanie aktualności…"
+  },
   "feed_published_at": {
     "message": "Opublikowano:"
   },

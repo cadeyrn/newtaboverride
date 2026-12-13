@@ -74,6 +74,18 @@
   "extension_name": {
     "message": "New Tab Override"
   },
+  "feed_empty": {
+    "message": "暂无新闻"
+  },
+  "feed_error": {
+    "message": "无法加载新闻"
+  },
+  "feed_loaded": {
+    "message": "新闻加载完成"
+  },
+  "feed_loading": {
+    "message": "正在加载新闻…"
+  },
   "feed_published_at": {
     "message": "发布："
   },

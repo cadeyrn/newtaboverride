@@ -74,6 +74,18 @@
   "extension_name": {
     "message": "New Tab Override"
   },
+  "feed_empty": {
+    "message": "目前沒有新聞"
+  },
+  "feed_error": {
+    "message": "無法載入新聞"
+  },
+  "feed_loaded": {
+    "message": "新聞已載入"
+  },
+  "feed_loading": {
+    "message": "正在載入新聞…"
+  },
   "feed_published_at": {
     "message": "發布日期："
   },

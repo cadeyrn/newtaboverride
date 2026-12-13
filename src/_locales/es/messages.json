@@ -74,6 +74,18 @@
   "extension_name": {
     "message": "New Tab Override"
   },
+  "feed_empty": {
+    "message": "No hay noticias disponibles"
+  },
+  "feed_error": {
+    "message": "No se pudieron cargar las noticias"
+  },
+  "feed_loaded": {
+    "message": "Noticias cargadas"
+  },
+  "feed_loading": {
+    "message": "Cargando noticias…"
+  },
   "feed_published_at": {
     "message": "Publicado:"
   },

@@ -74,6 +74,18 @@
   "extension_name": {
     "message": "New Tab Override"
   },
+  "feed_empty": {
+    "message": "Немає доступних новин"
+  },
+  "feed_error": {
+    "message": "Не вдалося завантажити новини"
+  },
+  "feed_loaded": {
+    "message": "Новини завантажено"
+  },
+  "feed_loading": {
+    "message": "Завантаження новин…"
+  },
   "feed_published_at": {
     "message": "Опубліковано:"
   },

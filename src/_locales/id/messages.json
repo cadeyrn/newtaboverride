@@ -74,6 +74,18 @@
   "extension_name": {
     "message": "New Tab Override"
   },
+  "feed_empty": {
+    "message": "Tidak ada berita"
+  },
+  "feed_error": {
+    "message": "Berita tidak dapat dimuat"
+  },
+  "feed_loaded": {
+    "message": "Berita telah dimuat"
+  },
+  "feed_loading": {
+    "message": "Memuat berita…"
+  },
   "feed_published_at": {
     "message": "Dipublikasikan pada:"
   },

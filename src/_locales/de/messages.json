@@ -74,6 +74,18 @@
   "extension_name": {
     "message": "New Tab Override"
   },
+  "feed_empty": {
+    "message": "Keine Nachrichten verfügbar"
+  },
+  "feed_error": {
+    "message": "Die Nachrichten konnten nicht geladen werden"
+  },
+  "feed_loaded": {
+    "message": "Nachrichten geladen"
+  },
+  "feed_loading": {
+    "message": "Nachrichten werden geladen …"
+  },
   "feed_published_at": {
     "message": "Veröffentlicht am"
   },

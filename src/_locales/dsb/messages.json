@@ -74,6 +74,18 @@
   "extension_name": {
     "message": "New Tab Override"
   },
+  "feed_empty": {
+    "message": "Žedne powěsći k dispoziciji"
+  },
+  "feed_error": {
+    "message": "Powěsći njedaju se zacytaś"
+  },
+  "feed_loaded": {
+    "message": "Powěsći zacytane"
+  },
+  "feed_loading": {
+    "message": "Powěsći se cytaju …"
+  },
   "feed_published_at": {
     "message": "Wózjawjony:"
   },

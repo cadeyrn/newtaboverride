@@ -74,6 +74,18 @@
   "extension_name": {
     "message": "New Tab Override"
   },
+  "feed_empty": {
+    "message": "Žane powěsće k dispoziciji"
+  },
+  "feed_error": {
+    "message": "Powěsće njedadźa so začitać"
+  },
+  "feed_loaded": {
+    "message": "Powěsće su začitane"
+  },
+  "feed_loading": {
+    "message": "Powěsće so čitaja …"
+  },
   "feed_published_at": {
     "message": "Wozjewjeny:"
   },

@@ -74,6 +74,18 @@
   "extension_name": {
     "message": "New Tab Override"
   },
+  "feed_empty": {
+    "message": "Haber bulunamadı"
+  },
+  "feed_error": {
+    "message": "Haberler yüklenemedi"
+  },
+  "feed_loaded": {
+    "message": "Haberler yüklendi"
+  },
+  "feed_loading": {
+    "message": "Haberler yükleniyor…"
+  },
   "feed_published_at": {
     "message": "Yayınlanma tarihi:"
   },
