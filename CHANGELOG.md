@@ -2,7 +2,7 @@
 
 ## Release Notes
 
-### Version 20.0.0 (Work in Progress)
+### Version 20.0.0 (2026-12-13)
 
 #### Enhancements
 
@@ -40,6 +40,9 @@
 - Updated stylelint-order from version 8.1.1 to 9.0.0
 - Updated stylistic/eslint-plugin from version 5.10.0 to 6.1.0 and updated configuration
 - Updated web-ext from version 10.5.0 to 10.10.0
+
+[All Changes](https://github.com/cadeyrn/newtaboverride/compare/v19.0.0...v20.0.0)<br />
+[Download Signed WebExtension](https://addons.mozilla.org/en-US/firefox/addon/new-tab-override/versions/)
 
 ---
 
