@@ -99,6 +99,7 @@ class NewTab {
         break;
       case 'local_file':
         if (options.local_file) {
+          // The user has uploaded the file. Therefore, the user wants the content, regardless of possible problems.
           document.body.insertAdjacentHTML('beforeend', options.local_file);
 
           // set page title if there is a title tag in the document
