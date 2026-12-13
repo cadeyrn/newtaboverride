@@ -41,6 +41,7 @@ The add-on is currently available in the following languages:
 - German
 - French (Thanks, SuperPat45 and Mozilla community!)
 - Simplified Chinese (Thanks, tiansh and Mozilla community!)
+- Traditional Chinese (Thanks, Shoukon!)
 - Spanish (Thanks, MissingUser and Mozilla community!)
 - Italian (Thanks, Mozilla community!)
 - Russian (Thanks, vanja-san!)
