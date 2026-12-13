@@ -23,7 +23,7 @@
 
 #### Other Changes
 
-- Firefox 153 or later is now required
+- Firefox 153 or later is now required, see [#407](https://github.com/cadeyrn/newtaboverride/pull/407)
 
 ---
 
