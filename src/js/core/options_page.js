@@ -87,7 +87,7 @@ class OptionsPage {
   /**
    * Available Firefox tab environments, indexed by their cookie store ID
    *
-   * @type {Map<string, {color: string, colorCode: string, iconUrl: string, name: string}>}
+   * @type {Map<string, {colorCode: string, iconUrl: string, name: string}>}
    */
   static #containers = new Map();
 
@@ -554,7 +554,6 @@ class OptionsPage {
       $option.textContent = container.name;
       OptionsPage.#$elements.$contextRuleContainer.appendChild($option);
       OptionsPage.#containers.set(container.cookieStoreId, {
-        color: container.color,
         colorCode: container.colorCode,
         iconUrl: container.iconUrl,
         name: container.name
@@ -784,7 +783,7 @@ class OptionsPage {
       const container = OptionsPage.#containers.get(identifier);
 
       rules.push({
-        color: container?.color === 'toolbar' ? 'var(--color-page-text)' : container?.colorCode || '',
+        color: container?.colorCode || '',
         identifier,
         icon: container?.iconUrl || '',
         label: container?.name || identifier,
