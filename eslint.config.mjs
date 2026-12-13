@@ -32,9 +32,6 @@ export default [
     },
     files: ['**/*.js'],
     rules: {
-      '@stylistic/array-bracket-newline': ['error', { multiline: true }],
-      '@stylistic/array-bracket-spacing': 'error',
-      '@stylistic/array-element-newline': 'off',
       '@stylistic/arrow-parens': ['warn', 'as-needed'],
       '@stylistic/arrow-spacing': 'error',
       '@stylistic/block-spacing': 'error',
@@ -45,10 +42,7 @@ export default [
       '@stylistic/computed-property-spacing': 'error',
       '@stylistic/dot-location': ['error', 'property'],
       '@stylistic/eol-last': 'error',
-      '@stylistic/exp-list-style': 'off',
-      '@stylistic/function-call-argument-newline': ['error', 'consistent'],
       '@stylistic/function-call-spacing': ['error', 'never'],
-      '@stylistic/function-paren-newline': 'off',
       '@stylistic/generator-star-spacing': 'error',
       '@stylistic/implicit-arrow-linebreak': ['error', 'beside'],
       '@stylistic/indent': ['error', 2, { 'SwitchCase': 1 }],
@@ -58,6 +52,14 @@ export default [
       '@stylistic/linebreak-style': ['error', 'unix'],
       '@stylistic/lines-around-comment': ['error', { 'beforeBlockComment': false }],
       '@stylistic/lines-between-class-members': ['error', 'always'],
+      '@stylistic/list-style': ['error', {
+        empty: 'never',
+        overrides: {
+          '()': 'off',
+          CallExpression: {},
+          NewExpression: {}
+        }
+      }],
       '@stylistic/max-len': ['off'],
       '@stylistic/max-statements-per-line': 'error',
       '@stylistic/multiline-comment-style': 'off',
@@ -76,9 +78,6 @@ export default [
       '@stylistic/no-trailing-spaces': 'error',
       '@stylistic/no-whitespace-before-property': 'error',
       '@stylistic/nonblock-statement-body-position': ['error', 'below'],
-      '@stylistic/object-curly-newline': 'error',
-      '@stylistic/object-curly-spacing': ['error', 'always'],
-      '@stylistic/object-property-newline': ['error', { 'allowAllPropertiesOnSameLine': true }],
       '@stylistic/one-var-declaration-per-line': ['error', 'always'],
       '@stylistic/operator-linebreak': 'error',
       '@stylistic/padded-blocks': ['error', 'never'],

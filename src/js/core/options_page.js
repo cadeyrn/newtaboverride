@@ -640,7 +640,11 @@ class OptionsPage {
    */
   static #handleContextRuleSaveClick () {
     const {
-      $contextRuleGroup, $contextRuleGroupError, $contextRuleScope, $contextRuleStatus, $contextRuleUrl
+      $contextRuleGroup,
+      $contextRuleGroupError,
+      $contextRuleScope,
+      $contextRuleStatus,
+      $contextRuleUrl
     } = OptionsPage.#$elements;
     const scope = $contextRuleScope.value;
     const url = OptionsPage.#validateUrl(scope === 'default');
