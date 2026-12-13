@@ -6,6 +6,7 @@
   "rules": {
     "alpha-value-notation": "number",
     "annotation-no-unknown": true,
+    "at-charset-rule-no-invalid": true,
     "at-rule-allowed-list": null,
     "at-rule-descriptor-no-unknown": true,
     "at-rule-descriptor-value-no-unknown": true,
@@ -39,9 +40,9 @@
     "declaration-block-no-duplicate-properties": true,
     "declaration-block-no-redundant-longhand-properties": true,
     "declaration-block-no-shorthand-property-overrides": true,
-    "declaration-block-single-line-max-declarations": 1,
     "declaration-empty-line-before": "never",
     "declaration-no-important": true,
+    "declaration-property-custom-property-allowed-list": null,
     "declaration-property-max-values": null,
     "declaration-property-unit-allowed-list": null,
     "declaration-property-unit-disallowed-list": null,
@@ -167,6 +168,7 @@
     "selector-nested-pattern": null,
     "selector-no-deprecated": true,
     "selector-no-invalid": true,
+    "selector-no-unmatchable": true,
     "selector-no-qualifying-type": null,
     "selector-no-vendor-prefix": true,
     "selector-not-notation": "complex",
@@ -187,6 +189,8 @@
     "unit-no-unknown": true,
     "value-keyword-case": "lower",
     "value-keyword-layout-mappings": null,
-    "value-no-vendor-prefix": true
+    "value-no-invalid": true,
+    "value-no-vendor-prefix": true,
+    "value-type-custom-property-required-list": null
   }
 }

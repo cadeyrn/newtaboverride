@@ -36,6 +36,8 @@
 - Updated eslint/json from version 2.0.1 to 2.1.2
 - Updated eslint-plugin-jsdoc from version 63.1.0 to 65.8.0
 - Updated html-eslint/eslint-plugin from version 0.64.0 to 0.70.0
+- Updated stylelint from version 17.14.0 to 18.2.0 and updated configuration
+- Updated stylelint-order from version 8.1.1 to 9.0.0
 - Updated stylistic/eslint-plugin from version 5.10.0 to 6.1.0 and updated configuration
 
 ---
