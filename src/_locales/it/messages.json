@@ -3,10 +3,10 @@
     "message": "Colore di sfondo"
   },
   "clear_addressbar_description": {
-    "message": "Lo svuotamento automatico della barra degli indirizzi o la selezione dell'URL non sono al momento supportati da WebExtensions. Per implementarli è necessaria una modifica da parte di Mozilla."
+    "message": "A partire da Firefox 163, quando apri una nuova scheda e il focus rimane nella barra degli indirizzi, l'intero URL viene selezionato automaticamente. Puoi iniziare subito a digitare per sostituirlo."
   },
   "clear_addressbar_title": {
-    "message": "Cancella la barra degli indirizzi / seleziona URL"
+    "message": "Selezione dell'URL nella barra degli indirizzi"
   },
   "common_dialog_btn_cancel": {
     "message": "Annulla"

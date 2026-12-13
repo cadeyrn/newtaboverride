@@ -3,6 +3,7 @@
 /* global Defaults, PermissionHelper, Settings, Theme, Utils */
 
 const DIALOG_CLOSE_ANIMATION_DURATION_IN_MS = 260;
+const FIREFOX_VERSION_WITH_ADDRESS_BAR_SELECTION = 163;
 
 class OptionsPage {
   /**
@@ -192,7 +193,6 @@ class OptionsPage {
   static async #toggleOptionsDetails () {
     let showHomepageOption = false;
     let showFocusOption = false;
-    let showClearOption = false;
     let showBackgroundColorOption = false;
     let showLocalFileOption = false;
     let showLocalFileDeleteButton = false;
@@ -201,19 +201,16 @@ class OptionsPage {
     if (OptionsPage.#$elements.$type.options[OptionsPage.#$elements.$type.selectedIndex].value === 'homepage') {
       showHomepageOption = true;
       showFocusOption = true;
-      showClearOption = true;
     }
 
     if (OptionsPage.#$elements.$type.options[OptionsPage.#$elements.$type.selectedIndex].value === 'custom_url') {
       showContextRulesOption = true;
       showFocusOption = true;
-      showClearOption = true;
     }
 
     if (OptionsPage.#$elements.$type.options[OptionsPage.#$elements.$type.selectedIndex].value === 'local_file') {
       showLocalFileOption = true;
       showFocusOption = true;
-      showClearOption = true;
 
       const { local_file } = await browser.storage.local.get({ local_file: Defaults.values.local_file });
       if (local_file) {
@@ -224,17 +221,14 @@ class OptionsPage {
     if (OptionsPage.#$elements.$type.options[OptionsPage.#$elements.$type.selectedIndex].value === 'background_color') {
       showBackgroundColorOption = true;
       showFocusOption = false;
-      showClearOption = true;
     }
 
     if (OptionsPage.#$elements.$type.options[OptionsPage.#$elements.$type.selectedIndex].value === 'feed') {
       showFocusOption = true;
-      showClearOption = true;
     }
 
     OptionsPage.#toggleVisibility(OptionsPage.#$elements.$homepageOption, showHomepageOption);
     OptionsPage.#toggleVisibility(OptionsPage.#$elements.$focusOption, showFocusOption);
-    OptionsPage.#toggleVisibility(OptionsPage.#$elements.$clearOption, showClearOption);
     OptionsPage.#toggleVisibility(OptionsPage.#$elements.$backgroundColorOption, showBackgroundColorOption);
     OptionsPage.#toggleVisibility(OptionsPage.#$elements.$localFileOption, showLocalFileOption);
     OptionsPage.#toggleVisibility(OptionsPage.#$elements.$localFileDeleteButton, showLocalFileDeleteButton);
@@ -306,12 +300,13 @@ class OptionsPage {
    * @returns {Promise<void>}
    */
   static async #load () {
-    const [localSettings, managedSettings, tabPosition, containers, tabGroups] = await Promise.all([
+    const [localSettings, managedSettings, tabPosition, containers, tabGroups, { version }] = await Promise.all([
       browser.storage.local.get(Defaults.values),
       Settings.getManaged(),
       browser.browserSettings.newTabPosition.get({}),
       browser.contextualIdentities.query({}).catch(() => []),
-      browser.tabGroups.query({}).catch(() => [])
+      browser.tabGroups.query({}).catch(() => []),
+      browser.runtime.getBrowserInfo()
     ]);
     const option = { ...localSettings, ...managedSettings };
     const managedKeySet = new Set(Object.keys(managedSettings));
@@ -351,6 +346,10 @@ class OptionsPage {
       managedKeySet.has('context_rules')
     );
     OptionsPage.#toggleVisibility(OptionsPage.#$elements.$managedNotice, managedKeySet.size > 0);
+    OptionsPage.#toggleVisibility(
+      OptionsPage.#$elements.$clearOption,
+      Number.parseInt(version, 10) < FIREFOX_VERSION_WITH_ADDRESS_BAR_SELECTION
+    );
 
     for (const $managedOption of document.querySelectorAll('[data-managed-key]')) {
       const isManaged = managedKeySet.has($managedOption.getAttribute('data-managed-key'));

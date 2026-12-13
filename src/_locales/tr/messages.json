@@ -3,10 +3,10 @@
     "message": "Arkaplan Rengi"
   },
   "clear_addressbar_description": {
-    "message": "Otomatik olarak arama çubuğunun temizlenmesi ya da URL'nin seçilmesi WebExtensionlar için mümkün değil. Bu, Mozilla tarafından bir değişiklik yapılmasını gerektirir."
+    "message": "Firefox 163 ve sonraki sürümlerde, yeni bir sekme açtığınızda odak adres çubuğunda kalırsa URL’nin tamamı otomatik olarak seçilir. URL’yi değiştirmek için hemen yazmaya başlayabilirsiniz."
   },
   "clear_addressbar_title": {
-    "message": "Arama Çubuğunu temizle / URL'yi seç"
+    "message": "Adres çubuğundaki URL’yi seçme"
   },
   "common_dialog_btn_cancel": {
     "message": "İptal"

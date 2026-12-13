@@ -3,10 +3,10 @@
     "message": "Bakgrundsfärg"
   },
   "clear_addressbar_description": {
-    "message": "Den automatiska tömningen av adressfältet eller val av webbadressen är för närvarande inte möjlig för webbtillägg. Detta kräver en förändring från Mozilla."
+    "message": "Från och med Firefox 163 markeras hela webbadressen automatiskt när du öppnar en ny flik och fokus stannar kvar i adressfältet. Du kan börja skriva direkt för att ersätta webbadressen."
   },
   "clear_addressbar_title": {
-    "message": "Rensa adressraden / välj URL"
+    "message": "Markera webbadressen i adressfältet"
   },
   "common_dialog_btn_cancel": {
     "message": "Avbryt"

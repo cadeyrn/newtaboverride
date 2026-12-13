@@ -3,10 +3,10 @@
     "message": "背景顏色"
   },
   "clear_addressbar_description": {
-    "message": "目前 WebExtensions 尚不支援自動清空網址列或選取其中的網址；這需要 Mozilla 修改相關功能。"
+    "message": "從 Firefox 163 版開始，開啟新分頁時，如果焦點仍在網址列，Firefox 會自動選取整個網址。你可以直接輸入文字來取代網址。"
   },
   "clear_addressbar_title": {
-    "message": "清空網址列／選取網址"
+    "message": "選取網址列中的網址"
   },
   "common_dialog_btn_cancel": {
     "message": "取消"

@@ -3,10 +3,10 @@
     "message": "Hintergrund-Farbe"
   },
   "clear_addressbar_description": {
-    "message": "Das automatische Leeren der Adressleiste oder Markieren der URL ist für WebExtensions derzeit nicht möglich. Dies erfordert eine Änderung seitens Mozilla."
+    "message": "Ab Firefox 163 wird die URL beim Öffnen eines neuen Tabs automatisch vollständig markiert, wenn der Fokus in der Adressleiste bleibt. Du kannst dann sofort tippen, um die URL zu ersetzen."
   },
   "clear_addressbar_title": {
-    "message": "Adressleiste leeren / URL markieren"
+    "message": "URL in der Adressleiste markieren"
   },
   "common_dialog_btn_cancel": {
     "message": "Abbrechen"

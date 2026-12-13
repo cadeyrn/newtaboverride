@@ -3,10 +3,10 @@
     "message": "Cor de fundo"
   },
   "clear_addressbar_description": {
-    "message": "A limpeza automática da barra de endereços ou selecionar a URL atualmente não é possível para WebExtensions. Isto requer uma mudança pela Mozilla."
+    "message": "A partir do Firefox 163, toda a URL é selecionada automaticamente ao abrir uma nova aba, se o foco permanecer na barra de endereços. Você pode começar a digitar imediatamente para substituir a URL."
   },
   "clear_addressbar_title": {
-    "message": "Limpar a barra de endereços / Selecionar URL"
+    "message": "Seleção da URL na barra de endereços"
   },
   "common_dialog_btn_cancel": {
     "message": "Cancelar"

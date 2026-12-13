@@ -3,10 +3,10 @@
     "message": "Kolor tła"
   },
   "clear_addressbar_description": {
-    "message": "Automatyczne czyszczenie paska adresu lub zaznaczanie adresu URL nie jest obecnie możliwe dla WebExtensions. Wymaga to zmiany ze strony Mozilli."
+    "message": "Od wersji 163 Firefox automatycznie zaznacza cały adres URL po otwarciu nowej karty, jeśli fokus pozostaje na pasku adresu. Możesz od razu zacząć pisać, aby zastąpić zaznaczony adres."
   },
   "clear_addressbar_title": {
-    "message": "Czyszczenie paska adresu / zaznaczanie adresu URL"
+    "message": "Zaznaczanie adresu URL na pasku adresu"
   },
   "common_dialog_btn_cancel": {
     "message": "Anuluj"

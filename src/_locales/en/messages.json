@@ -3,10 +3,10 @@
     "message": "Background color"
   },
   "clear_addressbar_description": {
-    "message": "The automatic emptying of the address bar or selecting the URL is currently not possible for WebExtensions. This requires a change by Mozilla."
+    "message": "Starting with Firefox 163, the entire URL is selected automatically when you open a new tab and focus stays in the address bar. You can start typing right away to replace the URL."
   },
   "clear_addressbar_title": {
-    "message": "Clear address bar / select URL"
+    "message": "Selecting the URL in the address bar"
   },
   "common_dialog_btn_cancel": {
     "message": "Cancel"

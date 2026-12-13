@@ -3,10 +3,10 @@
     "message": "Color de fondo"
   },
   "clear_addressbar_description": {
-    "message": "El vaciado automático de la barra de direcciones o la selección de la URL actualmente no es posible para WebExtensions. Esto requiere un cambio por parte de Mozilla."
+    "message": "A partir de Firefox 163, al abrir una pestaña nueva, se selecciona automáticamente toda la URL si el foco permanece en la barra de direcciones. Puedes empezar a escribir de inmediato para sustituirla."
   },
   "clear_addressbar_title": {
-    "message": "Borrar barra de direcciones / seleccionar URL"
+    "message": "Selección de la URL en la barra de direcciones"
   },
   "common_dialog_btn_cancel": {
     "message": "Cancelar"

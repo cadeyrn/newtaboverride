@@ -3,10 +3,10 @@
     "message": "Slězynowa barwa"
   },
   "clear_addressbar_description": {
-    "message": "Awtomatiske proznjenje  adresowego póla abo markěrowanje URL tuchylu njejo móžne za WebExtensions. To se změna z boka Mozilla pomina."
+    "message": "Wót wersije 163 Firefox pśi wócynjanju nowego rejtarka cełu URL awtomatiski markěrujo, jolic fokus w adresowem pólu wóstawa. Pótom móžoš ned pisaś, aby URL wuměnił."
   },
   "clear_addressbar_title": {
-    "message": "Adresowe pólo wuprozniś / URL markěrowaś"
+    "message": "URL w adresowem pólu markěrowaś"
   },
   "common_dialog_btn_cancel": {
     "message": "Pśetergnuś"

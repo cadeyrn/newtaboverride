@@ -3,10 +3,10 @@
     "message": "Couleur de fond"
   },
   "clear_addressbar_description": {
-    "message": "L’effacement automatique de la barre d’adresse ou de la sélection de l’URL n’est actuellement pas possible pour les WebExtensions. Cela nécessite une modification par Mozilla."
+    "message": "À partir de Firefox 163, lorsque vous ouvrez un nouvel onglet et que le focus reste dans la barre d’adresse, l’URL est automatiquement sélectionnée dans son intégralité. Vous pouvez commencer à saisir du texte immédiatement pour la remplacer."
   },
   "clear_addressbar_title": {
-    "message": "Effacer la barre d’adresse / sélectionner une URL"
+    "message": "Sélection de l’URL dans la barre d’adresse"
   },
   "common_dialog_btn_cancel": {
     "message": "Annuler"

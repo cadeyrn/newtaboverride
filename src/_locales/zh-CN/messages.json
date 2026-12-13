@@ -3,10 +3,10 @@
     "message": "背景色"
   },
   "clear_addressbar_description": {
-    "message": "目前 WebExtension 还不支持自动清空地址栏或选中地址栏中的网址。实现该功能需要 Mozilla 做出更改。"
+    "message": "从 Firefox 163 开始，打开新标签页时，如果焦点仍在地址栏，Firefox 会自动选中整个网址。你可以直接输入内容来替换网址。"
   },
   "clear_addressbar_title": {
-    "message": "清空地址栏 / 选中网址"
+    "message": "选中地址栏中的网址"
   },
   "common_dialog_btn_cancel": {
     "message": "取消"

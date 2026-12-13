@@ -3,10 +3,10 @@
     "message": "Warna latar belakang"
   },
   "clear_addressbar_description": {
-    "message": "Fitur mengosongkan otomatis untuk pada tempat alamat atau memilih URL saat ini tidak tersedia pada WebExtensions. Hal ini membutuhkan perubahan dari Mozilla."
+    "message": "Mulai Firefox 163, seluruh URL otomatis disorot saat Anda membuka tab baru dan fokus tetap berada di bilah alamat. Anda dapat langsung mengetik untuk mengganti URL tersebut."
   },
   "clear_addressbar_title": {
-    "message": "Hapus alamat / pilih URL"
+    "message": "Menyorot URL di bilah alamat"
   },
   "common_dialog_btn_cancel": {
     "message": "Batal"

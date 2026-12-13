@@ -7,6 +7,9 @@
 #### Enhancements
 
 - The address bar now stays empty when a new tab displays a stored local HTML file (Thanks, [@lorenzschmid](https://github.com/lorenzschmid)!), see [#396](https://github.com/cadeyrn/newtaboverride/pull/396)
+- Updated the address bar notice to explain that Firefox 163 and later automatically select the entire URL when focus
+  stays in the address bar after opening a new tab. The notice is only shown on older Firefox versions, see
+  [#406](https://github.com/cadeyrn/newtaboverride/pull/406)
 
 #### Bugfixes
 

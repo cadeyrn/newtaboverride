@@ -3,10 +3,10 @@
     "message": "Achtergrondkleur"
   },
   "clear_addressbar_description": {
-    "message": "Het automatisch legen van de adresbalk of selecteren van de URL is momenteel niet mogelijk voor WebExtensions. Dit vereist een wijziging door Mozilla."
+    "message": "Vanaf Firefox 163 wordt de volledige URL automatisch geselecteerd als u een nieuw tabblad opent en de focus in de adresbalk blijft. U kunt meteen typen om de URL te vervangen."
   },
   "clear_addressbar_title": {
-    "message": "Adresbalk wissen / URL selecteren"
+    "message": "De URL in de adresbalk selecteren"
   },
   "common_dialog_btn_cancel": {
     "message": "Annuleren"
