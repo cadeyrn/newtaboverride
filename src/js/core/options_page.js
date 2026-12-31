@@ -233,7 +233,7 @@ class OptionsPage {
       showFocusOption = false;
     }
 
-    if (OptionsPage.#$elements.$type.options[OptionsPage.#$elements.$type.selectedIndex].value === 'feed') {
+    if (['feed', 'recently_closed'].includes(OptionsPage.#$elements.$type.value)) {
       showFocusOption = true;
     }
 

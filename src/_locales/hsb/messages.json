@@ -137,6 +137,21 @@
   "omnibox_command_settings": {
     "message": "Nastajenja za nowy rajtark wočinić"
   },
+  "recently_closed_empty": {
+    "message": "No recently closed tabs"
+  },
+  "recently_closed_error": {
+    "message": "Could not load recently closed tabs"
+  },
+  "recently_closed_private": {
+    "message": "Recently closed tabs are hidden in private windows."
+  },
+  "recently_closed_restore": {
+    "message": "Restore tab “$1”"
+  },
+  "recently_closed_restore_error": {
+    "message": "Could not restore this tab"
+  },
   "review_text": {
     "message": "Přidatk so ći spodoba? Da zawostaj pohódnoćenje na"
   },
@@ -217,6 +232,9 @@
   },
   "type_options_local_file": {
     "message": "Lokalna dataja"
+  },
+  "type_options_recently_closed": {
+    "message": "Recently closed tabs"
   },
   "type_title": {
     "message": "Opcija"

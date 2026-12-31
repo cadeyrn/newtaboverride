@@ -20,6 +20,7 @@ options for the focus behavior and the tab position.
 - Use your current homepage as the new tab page
 - Store a local HTML file in the extension and use it as new tab content
 - Use a custom background color for new tabs
+- Show recently closed tabs and restore them with their browsing history
 - Show the latest Mozilla news as the new tab page (German only)
 - Choose whether the focus should go to the address bar or the website
 - Control where new tabs are opened
@@ -144,7 +145,9 @@ time you open a new tab.
 ##### Access recently closed tabs
 
 This permission is required so that New Tab Override can remove internally closed new tab pages from Firefox's recently
-closed tabs list when the option to set the focus to the website is used.
+closed tabs list when the option to set the focus to the website is used. If you choose “Recently closed tabs”,
+the extension also uses this permission to show and restore tabs from Firefox's session. It does not keep its own
+copy of the list or show it in private windows.
 
 ##### Access browser tabs
 
@@ -197,6 +200,11 @@ Tab Override to apply the matching context-specific new tab page.
 ## Download
 
 [Download New Tab Override](https://addons.mozilla.org/en-US/firefox/addon/new-tab-override/)
+
+## Testing recently closed tabs
+
+After `npm ci`, run `npm run test:recently-closed`. The test uses web-ext to start headless Firefox with a temporary
+profile and opens a local test page. Set `FIREFOX_BINARY` to the Firefox executable if web-ext cannot find it.
 
 ## Release Notes
 

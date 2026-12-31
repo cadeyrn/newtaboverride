@@ -1,6 +1,6 @@
 'use strict';
 
-/* global Settings, Utils */
+/* global RecentlyClosed, Settings, Utils */
 
 class NewTab {
   /**
@@ -62,6 +62,20 @@ class NewTab {
       url = contextUrl;
     }
 
+    // Firefox keeps the address bar focused on the override URL. Open the same renderer at a distinct URL
+    // when website focus is requested so the replacement tab receives focus without redirecting again.
+    const renderInPlace = type === 'recently_closed' || (type === 'local_file' && options.local_file);
+
+    if (renderInPlace && options.focus_website && tab?.active) {
+      const focusQuery = type === 'recently_closed' ? '?focus-recently-closed' : '?focus-local-file';
+
+      if (window.location.search !== focusQuery) {
+        await NewTab.#openNewTabPage(browser.runtime.getURL('html/newtab.html' + focusQuery), true, tab);
+
+        return;
+      }
+    }
+
     switch (type) {
       case 'custom_url':
         if (url.indexOf('|') > -1) {
@@ -93,17 +107,11 @@ class NewTab {
       case 'feed':
         await NewTab.#openNewTabPage(browser.runtime.getURL(NewTab.#feedPage), options.focus_website, tab);
         break;
+      case 'recently_closed':
+        RecentlyClosed.init(tab, options.theme);
+        break;
       case 'local_file':
         if (options.local_file) {
-          const focusQuery = '?focus-local-file';
-
-          // Firefox keeps the address bar focused on the override URL. Open the same renderer at a distinct URL
-          // when website focus is requested so the replacement tab receives focus without redirecting again.
-          if (options.focus_website && tab?.active && window.location.search !== focusQuery) {
-            await NewTab.#openNewTabPage(browser.runtime.getURL('html/newtab.html' + focusQuery), true, tab);
-            break;
-          }
-
           // The user has uploaded the file. Therefore, the user wants the content, regardless of possible problems.
           document.body.insertAdjacentHTML('beforeend', options.local_file);
 
