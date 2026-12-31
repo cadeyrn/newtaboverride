@@ -137,6 +137,21 @@
   "omnibox_command_settings": {
     "message": "Ouvrez les paramètres du nouvel onglet"
   },
+  "recently_closed_empty": {
+    "message": "Aucun onglet récemment fermé"
+  },
+  "recently_closed_error": {
+    "message": "Impossible de charger les onglets récemment fermés"
+  },
+  "recently_closed_private": {
+    "message": "Les onglets récemment fermés sont masqués dans les fenêtres de navigation privée."
+  },
+  "recently_closed_restore": {
+    "message": "Restaurer l’onglet « $1 »"
+  },
+  "recently_closed_restore_error": {
+    "message": "Impossible de restaurer cet onglet"
+  },
   "review_text": {
     "message": "Appréciez-vous l’extension? N’hésitez pas à laisser une critique sur"
   },
@@ -217,6 +232,9 @@
   },
   "type_options_local_file": {
     "message": "Fichier local"
+  },
+  "type_options_recently_closed": {
+    "message": "Onglets récemment fermés"
   },
   "type_title": {
     "message": "Option"

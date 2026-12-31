@@ -137,6 +137,21 @@
   "omnibox_command_settings": {
     "message": "Apri le impostazioni per nuove schede"
   },
+  "recently_closed_empty": {
+    "message": "Nessuna scheda chiusa di recente"
+  },
+  "recently_closed_error": {
+    "message": "Impossibile caricare le schede chiuse di recente"
+  },
+  "recently_closed_private": {
+    "message": "Le schede chiuse di recente non vengono mostrate nelle finestre anonime."
+  },
+  "recently_closed_restore": {
+    "message": "Ripristina la scheda «$1»"
+  },
+  "recently_closed_restore_error": {
+    "message": "Impossibile ripristinare questa scheda"
+  },
   "review_text": {
     "message": "Ti piace questa estensione? Lascia una recensione."
   },
@@ -217,6 +232,9 @@
   },
   "type_options_local_file": {
     "message": "File locale"
+  },
+  "type_options_recently_closed": {
+    "message": "Schede chiuse di recente"
   },
   "type_title": {
     "message": "Opzione"

@@ -39,6 +39,7 @@
     "lint:js": "eslint ./src/js/**/*.js ./src/_locales/**/*.json",
     "lint:locales": "node lint-locales.mjs",
     "lint:web-ext": "web-ext lint --source-dir ./src",
+    "test:recently-closed": "node --test tests/recently-closed.mjs",
     "run:nightly": "web-ext run --source-dir ./src --firefox=nightly",
     "run:beta": "web-ext run --source-dir ./src --firefox=beta",
     "run:stable": "web-ext run --source-dir ./src --firefox=firefox",

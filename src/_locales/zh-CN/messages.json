@@ -137,6 +137,21 @@
   "omnibox_command_settings": {
     "message": "打开新标签页设置"
   },
+  "recently_closed_empty": {
+    "message": "没有最近关闭的标签页"
+  },
+  "recently_closed_error": {
+    "message": "无法加载最近关闭的标签页"
+  },
+  "recently_closed_private": {
+    "message": "隐私窗口中不显示最近关闭的标签页。"
+  },
+  "recently_closed_restore": {
+    "message": "恢复标签页“$1”"
+  },
+  "recently_closed_restore_error": {
+    "message": "无法恢复此标签页"
+  },
   "review_text": {
     "message": "喜欢这个扩展吗？欢迎留下评论"
   },
@@ -217,6 +232,9 @@
   },
   "type_options_local_file": {
     "message": "本地文件"
+  },
+  "type_options_recently_closed": {
+    "message": "最近关闭的标签页"
   },
   "type_title": {
     "message": "选项"

@@ -137,6 +137,21 @@
   "omnibox_command_settings": {
     "message": "Buka pengaturan tab baru"
   },
+  "recently_closed_empty": {
+    "message": "Tidak ada tab yang baru ditutup"
+  },
+  "recently_closed_error": {
+    "message": "Tab yang baru ditutup tidak dapat dimuat"
+  },
+  "recently_closed_private": {
+    "message": "Tab yang baru ditutup tidak ditampilkan di jendela pribadi."
+  },
+  "recently_closed_restore": {
+    "message": "Pulihkan tab “$1”"
+  },
+  "recently_closed_restore_error": {
+    "message": "Tab ini tidak dapat dipulihkan"
+  },
   "review_text": {
     "message": "Apakah Anda menyukai ekstensi ini? Silakan tinggalkan ulasan."
   },
@@ -217,6 +232,9 @@
   },
   "type_options_local_file": {
     "message": "File lokal"
+  },
+  "type_options_recently_closed": {
+    "message": "Tab yang baru ditutup"
   },
   "type_title": {
     "message": "Opsi"

@@ -137,6 +137,21 @@
   "omnibox_command_settings": {
     "message": "開啟新分頁設定"
   },
+  "recently_closed_empty": {
+    "message": "沒有最近關閉的分頁"
+  },
+  "recently_closed_error": {
+    "message": "無法載入最近關閉的分頁"
+  },
+  "recently_closed_private": {
+    "message": "隱私視窗不會顯示最近關閉的分頁。"
+  },
+  "recently_closed_restore": {
+    "message": "還原分頁「$1」"
+  },
+  "recently_closed_restore_error": {
+    "message": "無法還原此分頁"
+  },
   "review_text": {
     "message": "喜歡這個擴充套件嗎？歡迎前往以下平台留下評論："
   },
@@ -217,6 +232,9 @@
   },
   "type_options_local_file": {
     "message": "本機檔案"
+  },
+  "type_options_recently_closed": {
+    "message": "最近關閉的分頁"
   },
   "type_title": {
     "message": "選項"

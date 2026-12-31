@@ -137,6 +137,21 @@
   "omnibox_command_settings": {
     "message": "Otwórz ustawienia nowej karty"
   },
+  "recently_closed_empty": {
+    "message": "Brak ostatnio zamkniętych kart"
+  },
+  "recently_closed_error": {
+    "message": "Nie udało się wczytać ostatnio zamkniętych kart"
+  },
+  "recently_closed_private": {
+    "message": "Ostatnio zamknięte karty nie są wyświetlane w oknach prywatnych."
+  },
+  "recently_closed_restore": {
+    "message": "Przywróć kartę „$1”"
+  },
+  "recently_closed_restore_error": {
+    "message": "Nie udało się przywrócić tej karty"
+  },
   "review_text": {
     "message": "Lubisz to rozszerzenie? Proszę pozostaw opinię na"
   },
@@ -217,6 +232,9 @@
   },
   "type_options_local_file": {
     "message": "Plik lokalny"
+  },
+  "type_options_recently_closed": {
+    "message": "Ostatnio zamknięte karty"
   },
   "type_title": {
     "message": "Opcja"

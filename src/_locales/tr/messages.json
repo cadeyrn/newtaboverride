@@ -137,6 +137,21 @@
   "omnibox_command_settings": {
     "message": "Yeni sekme ayarlarını aç"
   },
+  "recently_closed_empty": {
+    "message": "Son kapatılan sekme yok"
+  },
+  "recently_closed_error": {
+    "message": "Son kapatılan sekmeler yüklenemedi"
+  },
+  "recently_closed_private": {
+    "message": "Son kapatılan sekmeler gizli pencerelerde gösterilmez."
+  },
+  "recently_closed_restore": {
+    "message": "“$1” sekmesini geri yükle"
+  },
+  "recently_closed_restore_error": {
+    "message": "Bu sekme geri yüklenemedi"
+  },
   "review_text": {
     "message": "Bu uzantıyı beğendiniz mi? Lütfen buradan uygulamaya puan verin"
   },
@@ -217,6 +232,9 @@
   },
   "type_options_local_file": {
     "message": "Yerel dosya"
+  },
+  "type_options_recently_closed": {
+    "message": "Son kapatılan sekmeler"
   },
   "type_title": {
     "message": "Ayarlar"
